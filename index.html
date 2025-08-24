@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heartbreak Chemistry Lab</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .reactions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .reaction-card {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reaction-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .reaction-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+
+        .reaction-title {
+            font-size: 1.1rem;
+            color: #555;
+            margin-top: 10px;
+        }
+
+        .summary-section {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .summary-section:hover {
+            transform: scale(1.02);
+        }
+
+        .summary-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .speaking-indicator {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .speaking-indicator.active {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💔 10 Love Chemical Reactions of Heartbreak 💔</h1>
+        
+        <div class="reactions-grid">
+            <div class="reaction-card" data-text="Denial is like a protective shield against emotional pain. It's your mind's way of slowly processing reality.">
+                <div class="reaction-number">1</div>
+                <div class="reaction-title">🧪 Denial Reaction</div>
+                <div class="speaking-indicator">🎤</div>
+            </div>
+            
+            <div class="reaction-card" data-text="Anger is the fuel that powers through the initial shock. It transforms sadness into energy you can channel elsewhere.">
+                <div class="reaction-number">2</div>
+                <div class="reaction-title">⚡ Anger Catalyst</div>
+                <div class="speaking-indicator">🎤</div>
+            </div>
+            
+            <div class="reaction-card" data-text="Bargaining is your brain negotiating with fate, searching for any possible way to reverse what happened.">
+                <div class="reaction-number">3</div>
+                <div class="reaction-title">🤝 Bargain Process</div>
+                <div class="speaking-indicator">🎤</div>
+            </div>
+            
+            <div class="reaction-card" data-text="Depression is the necessary breakdown phase where you process emotions fully before rebuilding begins.">
+                <div class="reaction-number">4</div>
+                <div class="reaction-title">😢 Depression Phase</div>
+                <div class="speaking-indicator">🎤</div>
+            </div>
+            
+            <div class="reaction-card" data-text="Acceptance isn't about forgetting; it's about integrating the experience into your new identity.">
+                <div class="reaction-number">5</div>
+                <div class="reaction-title">✨ Acceptance State</div>
+                <div class="speaking-indicator">🎤</div>
+            </div>
+            
+            <div class="reaction-card" data-text="Self-discovery occurs as you rebuild your life, finding parts of yourself you never knew existed.">
+                <div class="reaction-number">6</div>
+                <div class="reaction-title">🌱 Self-Rebuilding</div>
+                <div class="speaking-indicator">🎤</div>
+            </div>
+            
+            <div class="reaction-card" data-text="New perspectives form as you gain distance from the relationship, seeing things more clearly than before.">
+                <div class="reaction-number">7</div>
+                <div class="reaction-title">👁️ New Vision</div>
+                <div class="speaking-indicator">🎤</div>
+            </div>
+            
+            <div class="reaction-card" data-text="Resilience develops as you learn to bounce back stronger, carrying lessons forward into future relationships.">
+                <div class="reaction-number">8</div>
+                <div class="reaction-title">💪 Resilience Formula</div>
+                <div class="speaking-indicator">🎤</div>
+            </div>
+            
+            <div class="reaction-card" data-text="Renewal happens when you redirect love inward, healing wounds and discovering self-love anew.">
+                <div class="reaction-number">9</div>
+                <div class="reaction-title">🌟 Renewal Process</div>
+                <div class="speaking-indicator">🎤</div>
+            </div>
+            
+            <div class="reaction-card" data-text="Transformation completes as you emerge wiser, more authentic, and ready for whatever comes next.">
+                <div class="reaction-number">10</div>
+                <div class="reaction-title">🦋 Transformation</div>
+                <div class="speaking-indicator">🎤</div>
+            </div>
+        </div>
+        
+        <div class="summary-section" data-text="This journey through heartbreak is not just about moving on—it's about transforming pain into wisdom, loss into growth, and brokenness into wholeness. Every step teaches us more about ourselves and prepares us for deeper connections in the future.">
+            <div class="summary-icon">📜</div>
+            <div class="reaction-title">Chemical Summary</div>
+            <div class="speaking-indicator">🎤</div>
+        </div>
+    </div>
+
+    <script>
+        // Check if speech synthesis is supported
+        const synth = window.speechSynthesis;
+
+        function speakText(text) {
+            if (!synth) {
+                alert('Speech synthesis not supported in your browser');
+                return;
+            }
+
+            // Cancel any ongoing speech
+            synth.cancel();
+
+            // Create utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Configure voice properties
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            // Add voice selection (optional)
+            const voices = synth.getVoices();
+            if (voices.length > 0) {
+                utterance.voice = voices.find(v => v.name.includes('Female')) || voices[0];
+            }
+
+            // Speak
+            synth.speak(utterance);
+
+            // Show speaking indicator during speech
+            const card = event.currentTarget;
+            const indicator = card.querySelector('.speaking-indicator');
+            indicator.classList.add('active');
+
+            // Hide indicator after speech ends
+            utterance.onend = () => {
+                setTimeout(() => {
+                    indicator.classList.remove('active');
+                }, 300);
+            };
+        }
+
+        // Add click listeners to all cards
+        document.querySelectorAll('.reaction-card').forEach(card => {
+            card.addEventListener('click', (event) => {
+                const text = card.getAttribute('data-text');
+                speakText(text);
+            });
+        });
+
+        // Add click listener to summary
+        document.querySelector('.summary-section').addEventListener('click', (event) => {
+            const text = event.currentTarget.getAttribute('data-text');
+            speakText(text);
+        });
+
+        // Load voices when available
+        if (synth) {
+            synth.onvoiceschanged = () => {
+                console.log('Voices loaded:', synth.getVoices());
+            };
+        }
+    </script>
+</body>
+</html>
